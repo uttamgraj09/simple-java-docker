@@ -1,19 +1,14 @@
-# stable official Java runtime base image
+#pull a base image wich gives all requried tools and libraries
 FROM openjdk:17-jdk-alpine
 
-# metadata
-LABEL maintainer="your-email@example.com"
-LABEL version="1.0"
-LABEL description="A simple Java application"
+# create a folder where the app code will be stored
+WORKDIR /app 
 
-# working directory
-WORKDIR /app
-
-# Copy source code into the container
+#copy the source code from your host machine to your container
 COPY src/Main.java /app/Main.java
 
-# Compile the Java code
+#compile the application code
 RUN javac Main.java
 
-# Run the Java application when the container starts
-CMD ["java", "Main"]
+#run the application
+CMD ["java","Main"] 
